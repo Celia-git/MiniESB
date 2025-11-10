@@ -1,6 +1,6 @@
 CXX = g++
 CXXFLAGS = -std=c++11 -I/usr/include -Wall -Wextra
-LDFLAGS = -L/usr/lib/x86_64-linux-gnu -L/lib/x86_64-linux-gnu -L/usr/local/lib
+LDFLAGS = 
 LIBS = -lboost_system -lzmq -pthread
 
 TARGETS = message_queue statistics_connector monitor_connector
@@ -11,12 +11,18 @@ OBJECTS = $(SOURCES:.cpp=.o)
 
 all: $(TARGETS)
 
-# Compile .o files
+# Compile .o files from .cpp
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Link executables: objects first, then libs
-%: %.o
+# Explicit linking for each executable - link corresponding object plus libraries
+message_queue: message_queue.o
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS) $(LIBS)
+
+statistics_connector: statistics_connector.o
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS) $(LIBS)
+
+monitor_connector: monitor_connector.o
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS) $(LIBS)
 
 run: all
@@ -31,4 +37,3 @@ killall:
 
 clean:
 	rm -f $(TARGETS) $(OBJECTS)
-

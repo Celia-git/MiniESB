@@ -200,4 +200,11 @@ WARNING: The only allowed characters in a filename are letters, numbers, dashes 
 After uploading, you must click Submit to complete the submission.
 	
 Comments
-	
+
+
+For assignment 3, instead of running vmstat, use the following command to obtain free memory instead:
+/bin/bash -c "while [ 1 ]; do grep Available /proc/meminfo; sleep 1; done"
+
+Note that "/bin/bash" will be arg[0], "-c" will be arg[1], and the whole string "while ..." will be arg[2] for you arguments array when using Boost to run the process.
+
+Try the command on the command line to see what it does.

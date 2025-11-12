@@ -40,7 +40,7 @@ int main() {
 
     std::deque<std::string> history;
     bp::opstream gp_in;
-    bp::child gnuplot("gnuplot", bp::std_in < gp_in);
+    bp::child gnuplot("/usr/bin/gnuplot", bp::std_in < gp_in);
 
     std::cout << "Monitor Connector started. Launching Gnuplot..." << std::endl;
     gp_in << "set term x11\n" << std::flush;

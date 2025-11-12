@@ -1,5 +1,6 @@
 #include <zmq.h>
 #include <boost/process.hpp>
+#include <boost/asio.hpp>
 #include <iostream>
 #include <sstream>
 #include <ctime>
